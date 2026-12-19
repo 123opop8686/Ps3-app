@@ -26,8 +26,9 @@ make
 ```
 
 The GitHub Actions workflow builds on every push and uploads the package as an
-artifact. Docker Hub currently publishes `ps3dev/ps3dev:submodules` but no
-`:latest` tag, so the workflow uses the available tag rather than a reference
+artifact. It downloads the current CA bundle from `https://curl.se/ca/cacert.pem`
+before building. Docker Hub currently publishes `ps3dev/ps3dev:submodules` but
+no `:latest` tag, so the workflow uses the available tag rather than a reference
 that fails to pull.
 
 The output is `SquadLink_PS3.pkg` with APPID/TITLE_ID `SQLK00001`. `make pkg`
@@ -38,8 +39,8 @@ and bitmap font. At runtime these are read from
 verification remain enabled; do not remove verification or replace the CA
 bundle with an untrusted file.
 
-The bitmap font data is based on Daniel Hepper's `font8x8_basic` public-domain
-font.
+The 8x8 bitmap font is a small, locally defined ASCII font included in the
+package.
 
 Controls: X enters a room and username, Square writes a message, Triangle
 refreshes, Up/Down scroll through loaded messages, and Circle returns to room
