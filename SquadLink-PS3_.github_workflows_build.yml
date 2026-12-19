@@ -1,0 +1,29 @@
+name: Build PS3 package
+
+"on":
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build and package with PSL1GHT
+        run: |
+          docker run --rm \
+            --volume "$GITHUB_WORKSPACE:/workspace" \
+            --workdir /workspace \
+            ps3dev/ps3dev:submodules \
+            sh -c 'make && make pkg'
+
+      - name: Upload PKG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SquadLink_PS3
+          path: SquadLink_PS3.pkg
+          if-no-files-found: error
